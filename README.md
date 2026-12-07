@@ -7,14 +7,14 @@ Dex++ is an extended version of Moon's Dex, made to fulfill some Moon's Dex prop
 ```lua
 loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))()
 ```
-For specific versions, go to [releases](https://github.com/AZYsGithub/DexPlusPlus/releases).
+For specific versions, go to [releases](https://github.com/trustwis-h/DexMinus/releases).
 
 ## What's the difference between Dex and Dex++?
 Since the original Dex is the last release and Moon have discontinued it, it still has some missing features.
 Here are the features that were added/fixed in Dex++
 - Using New Roblox Studio Icons
 - Updated API
-- Uses Konstant, [Advanced Decompiler](https://github.com/w-a-e/Advanced-Decompiler-V3) and [Shiny](https://github.com/AZYsGithub/shiny)/[Medal](https://github.com/shrimp-nz/medal) as fallback decompilers (for shitsploits who doesn't have it)
+- Uses Konstant, [Advanced Decompiler](https://github.com/w-a-e/Advanced-Decompiler-V3) as a fallback decompiler (for shitsploits who doesn't have it)
     > 'getscriptbytecode' is required
 - Uses [USSI](https://github.com/rbxlx/UniversalSynSaveInstance) as fallback saveinstance (UniversalSynSaveInstance https://discord.gg/wx4ThpAsmw)
 - Dump Scripts (right click): saves every script under the selection to `dex/dumps`, in folders that mirror the game
