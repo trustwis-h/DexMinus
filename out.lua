@@ -1,10 +1,12 @@
 --[[
-	Dex++
+	DexMinus
 	Version 3.0
 	
-	Developed by Chillz
+	Made by trustwis-h (wish)
+	https://github.com/trustwis-h/DexMinus
 	
-	Dex++ is a revival of Moon's Dex, made to fulfill Moon's Dex prophecy.
+	Based on Dex++ by Chillz, a revival of Moon's Dex.
+	Copyright (c) 2025 Chillz, MIT License (see LICENSE)
 ]]
 
 local selection
@@ -1990,7 +1992,7 @@ local function main()
 		end
 
 		if #entries == 0 then
-			warn("Dex++: there are no scripts to dump in the selection")
+			warn("DexMinus: there are no scripts to dump in the selection")
 			return
 		end
 
@@ -2033,7 +2035,7 @@ local function main()
 					return result
 				end)
 				if not ran then
-					warn("Dex++: could not write "..job.Path..": "..tostring(result))
+					warn("DexMinus: could not write "..job.Path..": "..tostring(result))
 					result = "failed"
 				end
 				counts[result] = counts[result] + 1
@@ -2054,9 +2056,9 @@ local function main()
 		end
 
 		local summary = ("Dumped %d of %d scripts (%d server-side, %d failed, %d unfinished)"):format(counts.saved, #jobs, counts.server, counts.failed, pending)
-		print("Dex++: "..summary.." to "..outputDir)
+		print("DexMinus: "..summary.." to "..outputDir)
 		pcall(function()
-			service.StarterGui:SetCore("SendNotification", {Title = "Dex++", Text = summary, Duration = 8})
+			service.StarterGui:SetCore("SendNotification", {Title = "DexMinus", Text = summary, Duration = 8})
 		end)
 
 		return outputDir, counts, pending
@@ -14882,8 +14884,8 @@ Main = (function()
 	Main.AppControls = {}
 	Main.Apps = Apps
 	Main.MenuApps = {}
-	Main.GitName = "AZYsGithub"
-	Main.RepoName = "DexPlusPlus"
+	Main.GitName = "trustwis-h"
+	Main.RepoName = "DexMinus"
 	Main.GitRepoName = Main.GitName.."/"..Main.RepoName
 
 	Main.DisplayOrders = {
@@ -14979,7 +14981,7 @@ Main = (function()
 	
 	Main.SecureGui = function(gui)
 		--warn("Secured: "..gui.Name)
-		gui.Name = "_DPP_".. Main.GetRandomString()
+		gui.Name = "_DXM_".. Main.GetRandomString()
 		-- service already using cloneref
 		if gethui then
 			gui.Parent = gethui()
@@ -15329,7 +15331,7 @@ Main = (function()
 		local function ADDec(...)
 			if not advancedDecompiler then
 				local ok, result = pcall(function()
-					return loadstring(game:HttpGet("https://raw.githubusercontent.com/"..Main.GitName.."/Advanced-Decompiler-V3/refs/heads/main/init.lua"))()
+					return loadstring(game:HttpGet("https://raw.githubusercontent.com/AZYsGithub/Advanced-Decompiler-V3/refs/heads/main/init.lua"))()
 				end)
 				if not ok or type(result) ~= "function" then return "-- Failed to load Advanced Decompiler: "..tostring(result), false end
 				advancedDecompiler = result
@@ -15497,7 +15499,11 @@ Main = (function()
 	--warn(Main.ExportSettings())
 
 	Main.LoadSettings = function()
-		local s, data = pcall(env.readfile or error, "DexPlusPlusSettings.json")
+		local s, data = pcall(env.readfile or error, "DexMinusSettings.json")
+		if not s or not data or data == "" then
+			-- keep the settings saved before the rename
+			s, data = pcall(env.readfile or error, "DexPlusPlusSettings.json")
+		end
 		if s and data and data ~= "" then
 			
 			local s, decoded = pcall(service.HttpService.JSONDecode, service.HttpService, data)
@@ -15863,13 +15869,13 @@ Main = (function()
 			{2,"Frame",{Active=true,BackgroundColor3=Color3.new(0.20392157137394,0.20392157137394,0.20392157137394),BorderSizePixel=0,Name="Main",Parent={1},Position=UDim2.new(0.5,-175,0.5,-100),Size=UDim2.new(0,350,0,200),}},
 			{3,"Frame",{BackgroundColor3=Color3.new(0.17647059261799,0.17647059261799,0.17647059261799),BorderSizePixel=0,ClipsDescendants=true,Name="Holder",Parent={2},Size=UDim2.new(1,0,1,0),}},
 			{4,"UIGradient",{Parent={3},Rotation=30,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(1,1,0),}),}},
-			{5,"TextLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=4,Name="Title",Parent={3},Position=UDim2.new(0,-190,0,15),Size=UDim2.new(0,100,0,50),Text="Dex++",TextColor3=Color3.new(1,1,1),TextSize=50,TextTransparency=1,}},
+			{5,"TextLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=4,Name="Title",Parent={3},Position=UDim2.new(0,-190,0,15),Size=UDim2.new(0,100,0,50),Text="DexMinus",TextColor3=Color3.new(1,1,1),TextSize=50,TextTransparency=1,}},
 			{6,"TextLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=3,Name="Desc",Parent={3},Position=UDim2.new(0,-230,0,60),Size=UDim2.new(0,180,0,25),Text="Ultimate Debugging Suite",TextColor3=Color3.new(1,1,1),TextSize=18,TextTransparency=1,}},
 			{7,"TextLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=3,Name="StatusText",Parent={3},Position=UDim2.new(0,20,0,110),Size=UDim2.new(0,180,0,25),Text="Fetching API",TextColor3=Color3.new(1,1,1),TextSize=14,TextTransparency=1,}},
 			{8,"Frame",{BackgroundColor3=Color3.new(0.20392157137394,0.20392157137394,0.20392157137394),BorderSizePixel=0,Name="ProgressBar",Parent={3},Position=UDim2.new(0,110,0,145),Size=UDim2.new(0,0,0,4),}},
 			{9,"Frame",{BackgroundColor3=Color3.new(0.2392156869173,0.56078433990479,0.86274510622025),BorderSizePixel=0,Name="Bar",Parent={8},Size=UDim2.new(0,0,1,0),}},
 			{10,"ImageLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Image="rbxassetid://2764171053",ImageColor3=Color3.new(0.17647059261799,0.17647059261799,0.17647059261799),Parent={8},ScaleType=1,Size=UDim2.new(1,0,1,0),SliceCenter=Rect.new(2,2,254,254),}},
-			{11,"TextLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=3,Name="Creator",Parent={2},Position=UDim2.new(1,-110,1,-20),Size=UDim2.new(0,105,0,20),Text="Developed by Chillz.",TextColor3=Color3.new(1,1,1),TextSize=14,TextXAlignment=1,}},
+			{11,"TextLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=3,Name="Creator",Parent={2},Position=UDim2.new(1,-185,1,-20),Size=UDim2.new(0,180,0,20),Text="Made by trustwis-h (wish)",TextColor3=Color3.new(1,1,1),TextSize=14,TextXAlignment=1,}},
 			{12,"UIGradient",{Parent={11},Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(1,1,0),}),}},
 			{13,"TextLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=3,Name="Version",Parent={2},Position=UDim2.new(1,-110,1,-35),Size=UDim2.new(0,105,0,20),Text=Main.Version,TextColor3=Color3.new(1,1,1),TextSize=14,TextXAlignment=1,}},
 			{14,"UIGradient",{Parent={13},Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(1,1,0),}),}},
@@ -16100,7 +16106,7 @@ Main = (function()
 	Main.SetMainGuiOpen = function(val)
 		Main.MainGuiOpen = val
 
-		Main.MainGui.OpenButton.Text = val and "Close" or "Dex++"
+		Main.MainGui.OpenButton.Text = val and "Close" or "DexMinus"
 		if val then Main.MainGui.OpenButton.MainFrame.Visible = true end
 		Main.MainGui.OpenButton.MainFrame:TweenSize(val and UDim2.new(0,224,0,200) or UDim2.new(0,0,0,0),Enum.EasingDirection.Out,Enum.EasingStyle.Quad,0.2,true)
 		--Main.MainGui.OpenButton.BackgroundTransparency = val and 0 or (Lib.CheckMouseInGui(Main.MainGui.OpenButton) and 0 or 0.2)
@@ -16128,7 +16134,7 @@ Main = (function()
 	Main.CreateMainGui = function()
 		local gui = create({
 			{1,"ScreenGui",{IgnoreGuiInset=true,Name="MainMenu",}},
-			{2,"TextButton",{AnchorPoint=Vector2.new(0.5,0),AutoButtonColor=false,BackgroundColor3=Color3.new(0.17647059261799,0.17647059261799,0.17647059261799),BorderSizePixel=0,Font=4,Name="OpenButton",Parent={1},Position=UDim2.new(0.5,0,0,2),Size=UDim2.new(0,55,0,32),Text="Dex++",TextColor3=Color3.new(1,1,1),TextSize=16,TextTransparency=0.20000000298023,}},
+			{2,"TextButton",{AnchorPoint=Vector2.new(0.5,0),AutoButtonColor=false,BackgroundColor3=Color3.new(0.17647059261799,0.17647059261799,0.17647059261799),BorderSizePixel=0,Font=4,Name="OpenButton",Parent={1},Position=UDim2.new(0.5,0,0,2),Size=UDim2.new(0,80,0,32),Text="DexMinus",TextColor3=Color3.new(1,1,1),TextSize=16,TextTransparency=0.20000000298023,}},
 			{3,"UICorner",{CornerRadius=UDim.new(0,4),Parent={2},}},
 			{4,"Frame",{AnchorPoint=Vector2.new(0.5,0),BackgroundColor3=Color3.new(0.17647059261799,0.17647059261799,0.17647059261799),ClipsDescendants=true,Name="MainFrame",Parent={2},Position=UDim2.new(0.5,0,1,-4),Size=UDim2.new(0,224,0,200),}},
 			{5,"UICorner",{CornerRadius=UDim.new(0,4),Parent={4},}},
@@ -16192,6 +16198,7 @@ Main = (function()
 			local duration = 1
 			local Infos = {
 				"Contributors >>",
+				"Chillz (Dex++)",
 				"Toon (IY Dex and PRs)",
 				"Moon (Dex)",
 				"Cazan (3D Preview)",
@@ -16277,7 +16284,7 @@ Main = (function()
 
 	Main.SaveCurrentSettings = function()
 		if writefile then
-			writefile("DexPlusPlusSettings.json", Main.ExportSettings())
+			writefile("DexMinusSettings.json", Main.ExportSettings())
 		end
 	end
 
@@ -16289,7 +16296,7 @@ Main = (function()
 		Main.Elevated = pcall(function() local a = game:GetService("CoreGui"):GetFullName() end)
 		
 		-- saves new settings if does not exist
-		if isfile and not isfile("DexPlusPlusSettings.json") then
+		if isfile and not isfile("DexMinusSettings.json") and not isfile("DexPlusPlusSettings.json") then
 			Main.SaveCurrentSettings()
 		end
 		
@@ -16411,7 +16418,7 @@ Main = (function()
 
 						table.insert(Main.Plugins, moduleData)
 					end)
-					if not ok then warn("Dex++ failed to load plugin "..pluginDir..": "..tostring(err)) end
+					if not ok then warn("DexMinus failed to load plugin "..pluginDir..": "..tostring(err)) end
 				end
 			end	
 		end
@@ -16440,7 +16447,7 @@ Main = (function()
 		Main.AppControls = {}
 		Main.Plugins = {}
 		for _, gui in pairs(Main.GetSecureContainer():GetChildren()) do
-			if string.sub(gui.Name,1,5) == "_DPP_" then -- DPP stands for DexPlusPlus
+			if string.sub(gui.Name,1,5) == "_DXM_" then -- DXM stands for DexMinus
 				gui:Destroy()
 			end
 		end

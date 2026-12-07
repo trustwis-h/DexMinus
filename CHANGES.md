@@ -1,6 +1,11 @@
-# Dex++ changes
+# DexMinus changes
 
-Everything changed or added on top of the original repository (commit `5226448`).
+Everything changed or added on top of [Dex++](https://github.com/AZYsGithub/DexPlusPlus) (commit `5226448`).
+
+## Rename
+- Dex++ is now DexMinus, made by trustwis-h (wish): https://github.com/trustwis-h/DexMinus
+- Settings are saved to `DexMinusSettings.json`. An existing `DexPlusPlusSettings.json` is still read.
+- The donation and Discord server sections were removed from the README.
 
 ## New features
 

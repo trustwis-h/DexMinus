@@ -1123,7 +1123,7 @@ local function main()
 		end
 
 		if #entries == 0 then
-			warn("Dex++: there are no scripts to dump in the selection")
+			warn("DexMinus: there are no scripts to dump in the selection")
 			return
 		end
 
@@ -1166,7 +1166,7 @@ local function main()
 					return result
 				end)
 				if not ran then
-					warn("Dex++: could not write "..job.Path..": "..tostring(result))
+					warn("DexMinus: could not write "..job.Path..": "..tostring(result))
 					result = "failed"
 				end
 				counts[result] = counts[result] + 1
@@ -1187,9 +1187,9 @@ local function main()
 		end
 
 		local summary = ("Dumped %d of %d scripts (%d server-side, %d failed, %d unfinished)"):format(counts.saved, #jobs, counts.server, counts.failed, pending)
-		print("Dex++: "..summary.." to "..outputDir)
+		print("DexMinus: "..summary.." to "..outputDir)
 		pcall(function()
-			service.StarterGui:SetCore("SendNotification", {Title = "Dex++", Text = summary, Duration = 8})
+			service.StarterGui:SetCore("SendNotification", {Title = "DexMinus", Text = summary, Duration = 8})
 		end)
 
 		return outputDir, counts, pending

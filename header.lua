@@ -1,10 +1,12 @@
 --[[
-	Dex++
+	DexMinus
 	Version 3.0
 	
-	Developed by Chillz
+	Made by trustwis-h (wish)
+	https://github.com/trustwis-h/DexMinus
 	
-	Dex++ is a revival of Moon's Dex, made to fulfill Moon's Dex prophecy.
+	Based on Dex++ by Chillz, a revival of Moon's Dex.
+	Copyright (c) 2025 Chillz, MIT License (see LICENSE)
 ]]
 
 local selection
