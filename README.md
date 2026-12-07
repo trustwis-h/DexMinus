@@ -36,20 +36,10 @@ Here are the features that were added/fixed in Dex++
 ## About Dex Roadmap
 The concept of the Dex roadmap is amazing, however neither me nor Moon have the ability to fulfil the full roadmap. I did have added few stuffs in my fork but mostly of them are beyond my limit and i did this project for fun.
 
-## Our Discord Server
-https://discord.gg/ndhGeSGkWn
-
-## Donation
-Every donation is highly apreciated, this is compeletely optional.
-- 113mGk11Hz7KoHmVhffMhFRGGt4xyofsn6 (BTC)
-- 0xf66604a05c5a5372b1480a0b79f86865dccbd7db (BNB)
-- 0xf66604a05c5a5372b1480a0b79f86865dccbd7db (ETH)
 
 ## Third Party Components
 - Konstant Decompiler (Let me know)
 - [UniversalSynapseSaveInstance (USSI)](https://codeberg.org/phoriah/UniversalSynSaveInstance)
-- [Advanced Decompiler](https://github.com/w-a-e/Advanced-Decompiler-V3)
-- [Shiny](https://github.com/rocult/shiny)/[Medal](https://github.com/shrimp-nz/medal)
 
 ## License
 [![Dex++ License](https://img.shields.io/badge/Dex++-License-green)](https://github.com/AZYsGithub/DexPlusPlus/blob/main/LICENSE)
